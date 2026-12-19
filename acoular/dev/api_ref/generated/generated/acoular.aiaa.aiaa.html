@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -849,6 +857,15 @@ of samples is not a multiple of <code class="docutils literal notranslate"><span
 <p>Note that the last block may have fewer that <code class="docutils literal notranslate"><span class="pre">num</span></code> samples.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.file">
 <span class="sig-name descname"><span class="pre">file</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.file" title="Link to this definition">#</a></dt>
@@ -911,6 +928,15 @@ or <a class="reference internal" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchma
 “Microphone Array Benchmark b11: Rotating Point Sources”
 (<a class="reference external" href="https://doi.org/10.14279/depositonce-8460">https://doi.org/10.14279/depositonce-8460</a>)
 and and provides information about this data.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.aiaa.aiaa.TriggerAIAABenchmark.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.aiaa.aiaa.TriggerAIAABenchmark.result">
 <span class="sig-name descname"><span class="pre">result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.result" title="Link to this definition">#</a></dt>
@@ -1082,8 +1108,8 @@ for <code class="docutils literal notranslate"><span class="pre">n</span></code>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">num_channels</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_samples</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">sample_freq</span><span class="p">)</span>
 <span class="go">4 1000 51200.0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ps</span> <span class="o">=</span> <span class="n">PowerSpectra</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">block_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s1">'Blackman'</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ps</span><span class="o">.</span><span class="n">csm</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(65, 4, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ps</span><span class="o">.</span><span class="n">csm</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1116,6 +1142,15 @@ for <code class="docutils literal notranslate"><span class="pre">n</span></code>
 <p class="admonition-title">Warning</p>
 <p>Deprecated. Use <a class="reference internal" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.eigvecs" title="acoular.aiaa.aiaa.CsmAIAABenchmark.eigvecs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">eigvecs</span></code></a> instead.</p>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.aiaa.aiaa.CsmAIAABenchmark.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1337,6 +1372,15 @@ index of the microphone.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.aiaa.aiaa.MicAIAABenchmark.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.MicAIAABenchmark.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.aiaa.aiaa.MicAIAABenchmark.pos_total">
 <span class="sig-name descname"><span class="pre">pos_total</span></span><a class="headerlink" href="#acoular.aiaa.aiaa.MicAIAABenchmark.pos_total" title="Link to this definition">#</a></dt>
@@ -1440,6 +1484,7 @@ valid microphones. (read-only)</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.result"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.logger"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.file"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark.file</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.basename"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark.basename</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.num_channels"><code class="docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark.num_channels</span></code></a></li>
@@ -1451,6 +1496,7 @@ valid microphones. (read-only)</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark"><code class="docutils literal notranslate"><span class="pre">TriggerAIAABenchmark</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.logger"><code class="docutils literal notranslate"><span class="pre">TriggerAIAABenchmark.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.result"><code class="docutils literal notranslate"><span class="pre">TriggerAIAABenchmark.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.file"><code class="docutils literal notranslate"><span class="pre">TriggerAIAABenchmark.file</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.TriggerAIAABenchmark.basename"><code class="docutils literal notranslate"><span class="pre">TriggerAIAABenchmark.basename</span></code></a></li>
@@ -1472,6 +1518,7 @@ valid microphones. (read-only)</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.calc_ev"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.calc_ev()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.calc_eva"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.calc_eva()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.calc_eve"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.calc_eve()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.logger"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.synthetic_ev"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.synthetic_ev()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.csm"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.csm</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.CsmAIAABenchmark.frequencies"><code class="docutils literal notranslate"><span class="pre">CsmAIAABenchmark.frequencies</span></code></a></li>
@@ -1493,6 +1540,7 @@ valid microphones. (read-only)</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.file"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.file</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.export_mpos"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.export_mpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.logger"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.pos_total"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.pos_total</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.pos"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.pos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.aiaa.aiaa.MicAIAABenchmark.invalid_channels"><code class="docutils literal notranslate"><span class="pre">MicAIAABenchmark.invalid_channels</span></code></a></li>

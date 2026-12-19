@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../api_ref/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api_ref/generated/acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api_ref/generated/acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../introductory_examples/example_sectors.html">Sectors</a></li>
@@ -975,8 +983,7 @@ an integer to limit the number of returned maps.</p>
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_002.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_002.svg" alt="Beamforming maps with fixed focus, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
 <div class="acoular-themed-plot acoular-plot-dark docutils container">
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_002-dark.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_002-dark.svg" alt="Beamforming maps with fixed focus, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('void_cache.h5', 1)]
-/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
   fig.subplots_adjust(wspace=0.075)
 </pre></div>
 </div>
@@ -1017,8 +1024,7 @@ SM -&gt; FF -&gt; BT -&gt; AVG -&gt; CACHE;
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_003.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_003.svg" alt="Beamforming maps with moving focus, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
 <div class="acoular-themed-plot acoular-plot-dark docutils container">
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_003-dark.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_003-dark.svg" alt="Beamforming maps with moving focus, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('void_cache.h5', 2)]
-/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
   fig.subplots_adjust(wspace=0.075)
 </pre></div>
 </div>
@@ -1047,8 +1053,7 @@ The processing chain is similar to the previous one, but we replace
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_004.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_004.svg" alt="Beamforming maps with moving focus and CLEANT, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
 <div class="acoular-themed-plot acoular-plot-dark docutils container">
 <img src="../../_images/sphx_glr_example_beamforming_with_moving_focus_004-dark.svg" srcset="../../_images/sphx_glr_example_beamforming_with_moving_focus_004-dark.svg" alt="Beamforming maps with moving focus and CLEANT, $t$ = 0.00 s, $t$ = 0.15 s, $t$ = 0.30 s" class = "sphx-glr-single-img"/></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('void_cache.h5', 3)]
-/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/acoular/acoular/examples/moving_sources_examples/example_beamforming_with_moving_focus.py:165: UserWarning: This figure was using a layout engine that is incompatible with subplots_adjust and/or tight_layout; not calling subplots_adjust.
   fig.subplots_adjust(wspace=0.075)
 </pre></div>
 </div>
@@ -1057,7 +1062,7 @@ improvement in spatial resolution compared to both the fixed-focus and
 moving-focus without CLEANT cases. The sources are more sharply defined,
 and the sidelobes are reduced, demonstrating the effectiveness of CLEANT
 deconvolution in enhancing beamforming results for moving sources.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 11.141 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.825 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-moving-sources-examples-example-beamforming-with-moving-focus-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3582492e9136e8596414d6651c83fe48/example_beamforming_with_moving_focus.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">example_beamforming_with_moving_focus.ipynb</span></code></a></p>

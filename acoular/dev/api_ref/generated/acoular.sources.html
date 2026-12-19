@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -540,6 +541,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -663,6 +670,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -1145,6 +1153,15 @@ of samples is not a multiple of <code class="docutils literal notranslate"><span
 <p>Note that the last block may have fewer that <code class="docutils literal notranslate"><span class="pre">num</span></code> samples.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.TimeSamples.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.TimeSamples.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.sources.TimeSamples.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.sources.TimeSamples.sample_freq" title="Link to this definition">#</a></dt>
@@ -1304,6 +1321,15 @@ in an empty range).</p>
 </pre></div>
 </div>
 <p>Note that the last block may have fewer that <code class="docutils literal notranslate"><span class="pre">num</span></code> samples.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.MaskedTimeSamples.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.MaskedTimeSamples.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1518,6 +1544,15 @@ multiple of <code class="docutils literal notranslate"><span class="pre">num</sp
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.PointSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.PointSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1629,6 +1664,15 @@ detected at the microphones. The last block may have fewer samples if
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.SphericalHarmonicSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.SphericalHarmonicSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1819,6 +1863,15 @@ velocity at each step.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.MovingPointSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.MovingPointSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.sources.MovingPointSource.signal">
 <span class="sig-name descname"><span class="pre">signal</span></span><a class="headerlink" href="#acoular.sources.MovingPointSource.signal" title="Link to this definition">#</a></dt>
@@ -1959,6 +2012,15 @@ detected at the microphones. The last block may have fewer samples if
 <p>If samples are needed for times earlier than the source’s <a class="reference internal" href="#acoular.sources.PointSource.start_t" title="acoular.sources.PointSource.start_t"><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_t</span></code></a>, the
 signal is taken from the end of the signal array, effectively looping the signal for
 negative indices.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.PointSourceDipole.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.PointSourceDipole.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2182,6 +2244,15 @@ remains orthogonal.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.MovingPointSourceDipole.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.MovingPointSourceDipole.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.sources.MovingPointSourceDipole.direction">
 <span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#acoular.sources.MovingPointSourceDipole.direction" title="Link to this definition">#</a></dt>
@@ -2364,6 +2435,15 @@ if <a class="reference internal" href="#acoular.sources.PointSource.num_samples"
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.LineSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.LineSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2589,6 +2669,15 @@ to compute the new source direction based on the
 <li><p>The rotation matrix ensures that the new orientation adheres to the right-hand rule and
 remains orthogonal.</p></li>
 </ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.MovingLineSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.MovingLineSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2863,6 +2952,15 @@ multiple of <code class="docutils literal notranslate"><span class="pre">num</sp
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.UncorrelatedNoiseSource.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.UncorrelatedNoiseSource.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2946,8 +3044,6 @@ circling it and white noise for each channel:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Generate and process the mixed output block by block</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">mixer</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">num</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>  <span class="c1"># Generate blocks of 256 samples</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="go">Pink noise filter depth set to maximum possible value of 10.</span>
-<span class="go">Pink noise filter depth set to maximum possible value of 10.</span>
 <span class="go">(256, 9)</span>
 <span class="go">(256, 9)</span>
 <span class="go">(256, 9)</span>
@@ -3055,6 +3151,15 @@ is not a multiple of <code class="docutils literal notranslate"><span class="pre
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.SourceMixer.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.SourceMixer.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 </dd></dl>
@@ -3205,6 +3310,15 @@ to ensure efficiency.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.sources.PointSourceConvolve.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.sources.PointSourceConvolve.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.sources.PointSourceConvolve.signal">
 <span class="sig-name descname"><span class="pre">signal</span></span><a class="headerlink" href="#acoular.sources.PointSourceConvolve.signal" title="Link to this definition">#</a></dt>
@@ -3312,6 +3426,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.TimeSamples.metadata"><code class="docutils literal notranslate"><span class="pre">TimeSamples.metadata</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.TimeSamples.digest"><code class="docutils literal notranslate"><span class="pre">TimeSamples.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.TimeSamples.result"><code class="docutils literal notranslate"><span class="pre">TimeSamples.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.TimeSamples.logger"><code class="docutils literal notranslate"><span class="pre">TimeSamples.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.TimeSamples.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimeSamples.sample_freq</span></code></a></li>
 </ul>
 </li>
@@ -3326,6 +3441,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.num_samples"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.digest"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.result"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.logger"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.file"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.file</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.basename"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.basename</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MaskedTimeSamples.data"><code class="docutils literal notranslate"><span class="pre">MaskedTimeSamples.data</span></code></a></li>
@@ -3347,6 +3463,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSource.sample_freq"><code class="docutils literal notranslate"><span class="pre">PointSource.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSource.digest"><code class="docutils literal notranslate"><span class="pre">PointSource.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSource.result"><code class="docutils literal notranslate"><span class="pre">PointSource.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSource.logger"><code class="docutils literal notranslate"><span class="pre">PointSource.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource</span></code></a><ul class="nav section-nav flex-column">
@@ -3357,6 +3474,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.digest"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.transform"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.transform()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.result"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.logger"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.signal"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.loc"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.loc</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SphericalHarmonicSource.num_channels"><code class="docutils literal notranslate"><span class="pre">SphericalHarmonicSource.num_channels</span></code></a></li>
@@ -3376,6 +3494,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.digest"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.get_moving_direction"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.get_moving_direction()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.result"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.logger"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.signal"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.loc"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.loc</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSource.num_channels"><code class="docutils literal notranslate"><span class="pre">MovingPointSource.num_channels</span></code></a></li>
@@ -3393,6 +3512,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.prepadding"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.prepadding</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.digest"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.result"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.logger"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.signal"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.loc"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.loc</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceDipole.num_channels"><code class="docutils literal notranslate"><span class="pre">PointSourceDipole.num_channels</span></code></a></li>
@@ -3411,6 +3531,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.get_emission_time"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.get_emission_time()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.result"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.get_moving_direction"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.get_moving_direction()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.logger"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.direction"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.direction</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.prepadding"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.prepadding</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingPointSourceDipole.conv_amp"><code class="docutils literal notranslate"><span class="pre">MovingPointSourceDipole.conv_amp</span></code></a></li>
@@ -3435,6 +3556,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.coherence"><code class="docutils literal notranslate"><span class="pre">LineSource.coherence</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.digest"><code class="docutils literal notranslate"><span class="pre">LineSource.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.result"><code class="docutils literal notranslate"><span class="pre">LineSource.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.logger"><code class="docutils literal notranslate"><span class="pre">LineSource.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.signal"><code class="docutils literal notranslate"><span class="pre">LineSource.signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.loc"><code class="docutils literal notranslate"><span class="pre">LineSource.loc</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.LineSource.num_channels"><code class="docutils literal notranslate"><span class="pre">LineSource.num_channels</span></code></a></li>
@@ -3454,6 +3576,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.get_emission_time"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.get_emission_time()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.result"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.get_moving_direction"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.get_moving_direction()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.logger"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.direction"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.direction</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.length"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.length</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.MovingLineSource.num_sources"><code class="docutils literal notranslate"><span class="pre">MovingLineSource.num_sources</span></code></a></li>
@@ -3485,6 +3608,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.UncorrelatedNoiseSource.sample_freq"><code class="docutils literal notranslate"><span class="pre">UncorrelatedNoiseSource.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.UncorrelatedNoiseSource.digest"><code class="docutils literal notranslate"><span class="pre">UncorrelatedNoiseSource.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.UncorrelatedNoiseSource.result"><code class="docutils literal notranslate"><span class="pre">UncorrelatedNoiseSource.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.UncorrelatedNoiseSource.logger"><code class="docutils literal notranslate"><span class="pre">UncorrelatedNoiseSource.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SourceMixer"><code class="docutils literal notranslate"><span class="pre">SourceMixer</span></code></a><ul class="nav section-nav flex-column">
@@ -3497,6 +3621,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SourceMixer.digest"><code class="docutils literal notranslate"><span class="pre">SourceMixer.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SourceMixer.validate_sources"><code class="docutils literal notranslate"><span class="pre">SourceMixer.validate_sources()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SourceMixer.result"><code class="docutils literal notranslate"><span class="pre">SourceMixer.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.SourceMixer.logger"><code class="docutils literal notranslate"><span class="pre">SourceMixer.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve</span></code></a><ul class="nav section-nav flex-column">
@@ -3508,6 +3633,7 @@ Default is <a class="reference internal" href="acoular.environments.html#acoular
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.digest"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.extend_signal"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.extend_signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.result"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.logger"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.signal"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.loc"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.loc</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.sources.PointSourceConvolve.num_channels"><code class="docutils literal notranslate"><span class="pre">PointSourceConvolve.num_channels</span></code></a></li>

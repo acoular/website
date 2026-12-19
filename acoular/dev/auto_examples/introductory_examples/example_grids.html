@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../api_ref/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api_ref/generated/acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref/generated/generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api_ref/generated/acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="example_sectors.html">Sectors</a></li>
@@ -878,10 +886,6 @@ Before we do this, we need to assign the grid to the steering vector.</p>
 <img src="../../_images/sphx_glr_example_grids_001.svg" srcset="../../_images/sphx_glr_example_grids_001.svg" alt="Beamforming Results (grid increment: 0.01), Beamforming Results (grid increment: 0.02)" class = "sphx-glr-single-img"/></div>
 <div class="acoular-themed-plot acoular-plot-dark docutils container">
 <img src="../../_images/sphx_glr_example_grids_001-dark.svg" srcset="../../_images/sphx_glr_example_grids_001-dark.svg" alt="Beamforming Results (grid increment: 0.01), Beamforming Results (grid increment: 0.02)" class = "sphx-glr-single-img"/></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 1)]
-[('Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 2)]
-</pre></div>
-</div>
 <p>Note that the results become less precise as the grid increment increases. Conversely, decreasing
 the grid increment increases the runtime, as more calculations are required. This trade-off
 between precision and computational cost should be kept in mind for practical applications.</p>
@@ -939,9 +943,7 @@ This time, we’ll calculate it for a frequency of exactly 8 kHz.</p>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'3D beamforming output shape:'</span><span class="p">,</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="builtins.tuple" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">Lm</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 1)]
-[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2)]
-3D beamforming output shape: (14, 14, 8)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>3D beamforming output shape: (14, 14, 8)
 </pre></div>
 </div>
 <p><strong>Visualizing 3D Results</strong></p>
@@ -1042,11 +1044,6 @@ First 5 grid positions:
 <span class="k">for</span> <a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">i</span></a><span class="p">,</span> <a href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute"><span class="n">freq</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">freqs</span></a><span class="p">):</span>
     <a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">results</span></a><span class="p">[</span><span class="s1">'base'</span><span class="p">][</span><a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">i</span></a><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">bb</span><span class="o">.</span><span class="n">synthetic</span><span class="p">(</span><a href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute"><span class="n">freq</span></a><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">results</span></a><span class="p">[</span><span class="s1">'clean'</span><span class="p">][</span><a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">i</span></a><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">bs</span><span class="o">.</span><span class="n">synthetic</span><span class="p">(</span><a href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute"><span class="n">freq</span></a><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_3379328e40e940d9d98d8caf56fd8b7a_cache.h5', 1)]
-[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_3379328e40e940d9d98d8caf56fd8b7a_cache.h5', 2)]
-[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_3379328e40e940d9d98d8caf56fd8b7a_cache.h5', 3)]
 </pre></div>
 </div>
 <p><strong>Visualizing Line Grid Results</strong></p>
@@ -1165,10 +1162,6 @@ examples.</p>
 <img src="../../_images/sphx_glr_example_grids_005.svg" srcset="../../_images/sphx_glr_example_grids_005.svg" alt="Beamforming Results on Merged Grid (Base Beamformer)" class = "sphx-glr-single-img"/></div>
 <div class="acoular-themed-plot acoular-plot-dark docutils container">
 <img src="../../_images/sphx_glr_example_grids_005-dark.svg" srcset="../../_images/sphx_glr_example_grids_005-dark.svg" alt="Beamforming Results on Merged Grid (Base Beamformer)" class = "sphx-glr-single-img"/></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_3379328e40e940d9d98d8caf56fd8b7a_cache.h5', 3), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 1)]
-[('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_805b70b04e633b3dc83970f095bb7575_cache.h5', 2), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_3379328e40e940d9d98d8caf56fd8b7a_cache.h5', 3), ('/home/runner/work/acoular/acoular/docs/auto_examples/cache/Mixer_e3ac88385ef3f360ccda642fe5519151_cache.h5', 2)]
-</pre></div>
-</div>
 <p>We see that the sound pressure level is highest in the area between the microphones.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -1181,7 +1174,7 @@ For more advanced 3D beamforming applications</p></li>
 For working with grid sectors and integration</p></li>
 </ul>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 11.336 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.000 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-introductory-examples-example-grids-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/774eaa9a68e0daa90401d301f09c587f/example_grids.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">example_grids.ipynb</span></code></a></p>

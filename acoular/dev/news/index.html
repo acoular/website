@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api_ref/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api_ref/generated/acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref/generated/generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api_ref/generated/acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -763,12 +771,18 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Extends functionality of <code class="xref py py-class docutils literal notranslate"><span class="pre">TimeSamplesAIAABenchmark</span></code> to handle transposed data</p></li>
+<li><p>adds class-specific loggers through <a class="reference internal" href="../api_ref/generated/acoular.base.html#acoular.base.AcoularBase.logger" title="acoular.base.AcoularBase.logger"><code class="xref py py-attr docutils literal notranslate"><span class="pre">logger</span></code></a>, with context
+fields and timed operation summaries; major computations, cache reuse, and I/O report concise messages</p></li>
+<li><p>adds Rich console output and optional progress displays, controlled by <code class="docutils literal notranslate"><span class="pre">config.log_level</span></code>,
+<code class="docutils literal notranslate"><span class="pre">config.log_color</span></code>, and <code class="docutils literal notranslate"><span class="pre">config.log_progress</span></code>; application logging takes precedence by default,
+without changes to the root logger or application handlers</p></li>
 </ul>
 </div></blockquote>
 <p><strong>Documentation</strong></p>
 <blockquote>
 <div><ul class="simple">
 <li><p>use new Acoular themeing for the docs and examples</p></li>
+<li><p>adds a <a class="reference internal" href="../user_guide/logging.html"><span class="doc">logging and progress guide</span></a> and a runnable logging example</p></li>
 </ul>
 </div></blockquote>
 <p><strong>Internal</strong></p>
@@ -784,6 +798,8 @@ imported spectra continue to bypass disk caching</p></li>
 <p><strong>Bugfixes</strong></p>
 <blockquote>
 <div><ul class="simple">
+<li><p>fixes <a class="reference internal" href="../api_ref/generated/generated/acoular.tools.helpers.html#acoular.tools.helpers.c_air" title="acoular.tools.helpers.c_air"><code class="xref py py-func docutils literal notranslate"><span class="pre">c_air()</span></code></a> using kelvin instead of degrees Celsius in the humidity enhancement factor,
+which overestimated the speed of sound in humid air and could reject valid inputs</p></li>
 <li><p>fixes <a class="reference internal" href="../api_ref/generated/acoular.process.html#acoular.process.Cache" title="acoular.process.Cache"><code class="xref py py-class docutils literal notranslate"><span class="pre">Cache</span></code></a> crashing when its source yields no blocks, including when rebuilding an incomplete cache</p></li>
 <li><p>updates the cached eigenvalue index in <a class="reference internal" href="../api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerEig" title="acoular.fbeamform.BeamformerEig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamformerEig</span></code></a>,
 <a class="reference internal" href="../api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerMusic" title="acoular.fbeamform.BeamformerMusic"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamformerMusic</span></code></a>, and <a class="reference internal" href="../api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerGIB" title="acoular.fbeamform.BeamformerGIB"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamformerGIB</span></code></a>

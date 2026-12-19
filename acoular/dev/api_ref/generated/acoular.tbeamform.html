@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -882,6 +890,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTime.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTime.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTime.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTime.sample_freq" title="Link to this definition">#</a></dt>
@@ -940,6 +957,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTimeSq.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTimeSq.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1066,6 +1092,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTimeTraj.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTimeTraj.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTimeTraj.source">
 <span class="sig-name descname"><span class="pre">source</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTimeTraj.source" title="Link to this definition">#</a></dt>
@@ -1164,6 +1199,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerTimeSqTraj.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerTimeSqTraj.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1296,6 +1340,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleant.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleant.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleant.source">
 <span class="sig-name descname"><span class="pre">source</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleant.source" title="Link to this definition">#</a></dt>
@@ -1382,6 +1435,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleantSq.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleantSq.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1501,6 +1563,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleantTraj.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleantTraj.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1649,6 +1720,15 @@ The last block returned by the generator may be shorter than <code class="docuti
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleantSqTraj.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleantSqTraj.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tbeamform.BeamformerCleantSqTraj.precision">
 <span class="sig-name descname"><span class="pre">precision</span></span><a class="headerlink" href="#acoular.tbeamform.BeamformerCleantSqTraj.precision" title="Link to this definition">#</a></dt>
@@ -1790,6 +1870,15 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tbeamform.IntegratorSectorTime.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tbeamform.IntegratorSectorTime.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tbeamform.IntegratorSectorTime.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tbeamform.IntegratorSectorTime.sample_freq" title="Link to this definition">#</a></dt>
@@ -1861,6 +1950,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.weights"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.weights</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.result"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.sample_freq"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTime.num_samples"><code class="docutils literal notranslate"><span class="pre">BeamformerTime.num_samples</span></code></a></li>
 </ul>
@@ -1869,6 +1959,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.r_diag"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.r_diag</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.result"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.source"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.steer"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.steer</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSq.num_channels"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSq.num_channels</span></code></a></li>
@@ -1885,6 +1976,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.get_r0"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.get_r0()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.result"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.source"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.steer"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.steer</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeTraj.num_channels"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeTraj.num_channels</span></code></a></li>
@@ -1897,6 +1989,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.result"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.get_r0"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.get_r0()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.r_diag"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.r_diag</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.trajectory"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.trajectory</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerTimeSqTraj.rvec"><code class="docutils literal notranslate"><span class="pre">BeamformerTimeSqTraj.rvec</span></code></a></li>
@@ -1916,6 +2009,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.n_iter"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.n_iter</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.result"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.source"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.steer"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.steer</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleant.num_channels"><code class="docutils literal notranslate"><span class="pre">BeamformerCleant.num_channels</span></code></a></li>
@@ -1928,6 +2022,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.r_diag"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.r_diag</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.result"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.damp"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.damp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.n_iter"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.n_iter</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSq.source"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSq.source</span></code></a></li>
@@ -1943,6 +2038,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.result"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.get_r0"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.get_r0()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.r_diag"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.r_diag</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.damp"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.damp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantTraj.n_iter"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantTraj.n_iter</span></code></a></li>
@@ -1962,6 +2058,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.digest"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.result"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.get_r0"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.get_r0()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.logger"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.precision"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.precision</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.damp"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.damp</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.BeamformerCleantSqTraj.n_iter"><code class="docutils literal notranslate"><span class="pre">BeamformerCleantSqTraj.n_iter</span></code></a></li>
@@ -1984,6 +2081,7 @@ Do not set this directly, use <a class="reference internal" href="#acoular.tbeam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.num_channels"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.digest"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.result"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.logger"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.sample_freq"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tbeamform.IntegratorSectorTime.num_samples"><code class="docutils literal notranslate"><span class="pre">IntegratorSectorTime.num_samples</span></code></a></li>
 </ul>

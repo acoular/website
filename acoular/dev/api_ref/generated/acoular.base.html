@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -764,12 +772,12 @@
 <p>The signal processing classes provide a common interface for classes that generate output via the
 <code class="docutils literal notranslate"><span class="pre">result</span></code> generator in block-wise manner. They are abstract base classes, not intended to be used
 directly, but to be subclassed by classes that implement the actual signal processing.</p>
-<div class="graphviz"><object data="../../_images/inheritance-6e28f9137f4e6d5e2c241278fa7d548e2750b69d.svg" type="image/svg+xml" class="inheritance graphviz">
+<div class="graphviz"><object data="../../_images/inheritance-fff617020383bd338f45813337b56a910b6c0bfc.svg" type="image/svg+xml" class="inheritance graphviz">
 <p class="warning">Inheritance diagram of acoular.base</p></object></div>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#acoular.base.AcoularBase" title="acoular.base.AcoularBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AcoularBase</span></code></a></p></td>
-<td><p>Common base class for Acoular objects with dependency-based digests.</p></td>
+<td><p>Common base class for Acoular objects with logging and dependency-based digests.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#acoular.base.Generator" title="acoular.base.Generator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Generator</span></code></a></p></td>
 <td><p>Interface for any generating signal processing block.</p></td>
@@ -799,10 +807,19 @@ directly, but to be subclassed by classes that implement the actual signal proce
 <dt class="sig sig-object py" id="acoular.base.AcoularBase">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoular.base.</span></span><span class="sig-name descname"><span class="pre">AcoularBase</span></span><a class="headerlink" href="#acoular.base.AcoularBase" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.enthought.com/traits/traits_api_reference/has_traits.html#traits.has_traits.ABCHasStrictTraits" title="(in traits v7.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABCHasStrictTraits</span></code></a></p>
-<p>Common base class for Acoular objects with dependency-based digests.</p>
+<p>Common base class for Acoular objects with logging and dependency-based digests.</p>
 <p>Subclasses declare their digest dependencies with a Traits <code class="xref py py-class docutils literal notranslate"><span class="pre">Property</span></code>
 and explicitly select <code class="docutils literal notranslate"><span class="pre">AcoularBase._get_digest</span></code> as its <code class="docutils literal notranslate"><span class="pre">fget</span></code>. Traits does not use an
 inherited getter when a subclass redeclares a property.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.AcoularBase.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.AcoularBase.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -868,6 +885,15 @@ blocks received from their source. Callers should treat blocks as read-only beca
 generators return views to avoid copying.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.Generator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.Generator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -897,6 +923,15 @@ own and should not be used directly.</p>
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.SamplesGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.SamplesGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -985,6 +1020,15 @@ data by snapshot, frequency, and channel.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.SpectraGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.SpectraGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.base.SpectraGenerator.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.base.SpectraGenerator.sample_freq" title="Link to this definition">#</a></dt>
@@ -1065,6 +1109,15 @@ generator in block-wise manner.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.TimeOut.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.TimeOut.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1072,6 +1125,15 @@ generator in block-wise manner.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoular.base.</span></span><span class="sig-name descname"><span class="pre">FiniteTimeOut</span></span><a class="headerlink" href="#acoular.base.FiniteTimeOut" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#acoular.base.TimeOut" title="acoular.base.TimeOut"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeOut</span></code></a></p>
 <p>Time-domain block that requires a source with a known length.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.FiniteTimeOut.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.FiniteTimeOut.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.base.FiniteTimeOut.result">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.base.FiniteTimeOut.result" title="Link to this definition">#</a></dt>
@@ -1211,6 +1273,15 @@ data by snapshot, frequency, and channel.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.SpectraOut.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.SpectraOut.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1278,6 +1349,15 @@ block-wise manner.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.base.InOut.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.base.InOut.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.base.InOut.freqs">
 <span class="sig-name descname"><span class="pre">freqs</span></span><a class="headerlink" href="#acoular.base.InOut.freqs" title="Link to this definition">#</a></dt>
@@ -1341,17 +1421,22 @@ block-wise manner.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.AcoularBase"><code class="docutils literal notranslate"><span class="pre">AcoularBase</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.AcoularBase"><code class="docutils literal notranslate"><span class="pre">AcoularBase</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.AcoularBase.logger"><code class="docutils literal notranslate"><span class="pre">AcoularBase.logger</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator"><code class="docutils literal notranslate"><span class="pre">Generator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.sample_freq"><code class="docutils literal notranslate"><span class="pre">Generator.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.num_samples"><code class="docutils literal notranslate"><span class="pre">Generator.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.num_channels"><code class="docutils literal notranslate"><span class="pre">Generator.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.digest"><code class="docutils literal notranslate"><span class="pre">Generator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.result"><code class="docutils literal notranslate"><span class="pre">Generator.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.Generator.logger"><code class="docutils literal notranslate"><span class="pre">Generator.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator.result"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator.logger"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator.sample_freq"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator.num_samples"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SamplesGenerator.num_channels"><code class="docutils literal notranslate"><span class="pre">SamplesGenerator.num_channels</span></code></a></li>
@@ -1364,6 +1449,7 @@ block-wise manner.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.block_size"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.block_size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.digest"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.result"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.logger"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.sample_freq"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.num_samples"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraGenerator.num_channels"><code class="docutils literal notranslate"><span class="pre">SpectraGenerator.num_channels</span></code></a></li>
@@ -1376,9 +1462,11 @@ block-wise manner.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.TimeOut.num_samples"><code class="docutils literal notranslate"><span class="pre">TimeOut.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.TimeOut.digest"><code class="docutils literal notranslate"><span class="pre">TimeOut.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.TimeOut.result"><code class="docutils literal notranslate"><span class="pre">TimeOut.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.TimeOut.logger"><code class="docutils literal notranslate"><span class="pre">TimeOut.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.FiniteTimeOut"><code class="docutils literal notranslate"><span class="pre">FiniteTimeOut</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.FiniteTimeOut.logger"><code class="docutils literal notranslate"><span class="pre">FiniteTimeOut.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.FiniteTimeOut.result"><code class="docutils literal notranslate"><span class="pre">FiniteTimeOut.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.FiniteTimeOut.source"><code class="docutils literal notranslate"><span class="pre">FiniteTimeOut.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.FiniteTimeOut.sample_freq"><code class="docutils literal notranslate"><span class="pre">FiniteTimeOut.sample_freq</span></code></a></li>
@@ -1397,6 +1485,7 @@ block-wise manner.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraOut.block_size"><code class="docutils literal notranslate"><span class="pre">SpectraOut.block_size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraOut.digest"><code class="docutils literal notranslate"><span class="pre">SpectraOut.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraOut.result"><code class="docutils literal notranslate"><span class="pre">SpectraOut.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.SpectraOut.logger"><code class="docutils literal notranslate"><span class="pre">SpectraOut.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut"><code class="docutils literal notranslate"><span class="pre">InOut</span></code></a><ul class="nav section-nav flex-column">
@@ -1407,6 +1496,7 @@ block-wise manner.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.num_samples"><code class="docutils literal notranslate"><span class="pre">InOut.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.digest"><code class="docutils literal notranslate"><span class="pre">InOut.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.result"><code class="docutils literal notranslate"><span class="pre">InOut.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.logger"><code class="docutils literal notranslate"><span class="pre">InOut.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.freqs"><code class="docutils literal notranslate"><span class="pre">InOut.freqs</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.base.InOut.block_size"><code class="docutils literal notranslate"><span class="pre">InOut.block_size</span></code></a></li>
 </ul>

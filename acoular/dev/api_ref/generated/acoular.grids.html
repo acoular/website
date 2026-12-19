@@ -75,7 +75,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -979,6 +987,15 @@ index of the grid point.</p></li>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.Grid.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.Grid.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1154,6 +1171,15 @@ index of the grid point.</p></li>
 <span class="nt">&lt;/Grid&gt;</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.RectGrid.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.RectGrid.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1390,6 +1416,15 @@ index of the grid point.</p></li>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.RectGrid3D.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.RectGrid3D.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.grids.RectGrid3D.subdomain">
 <span class="sig-name descname"><span class="pre">subdomain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sector</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.grids.RectGrid3D.subdomain" title="Link to this definition">#</a></dt>
@@ -1549,6 +1584,15 @@ index of the grid point.</p></li>
 <span class="nt">&lt;/Grid&gt;</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.ImportGrid.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.ImportGrid.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1724,6 +1768,15 @@ index of the grid point.</p></li>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.LineGrid.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.LineGrid.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.grids.LineGrid.subdomain">
 <span class="sig-name descname"><span class="pre">subdomain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sector</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.grids.LineGrid.subdomain" title="Link to this definition">#</a></dt>
@@ -1861,6 +1914,15 @@ index of the grid point.</p></li>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.MergeGrid.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.MergeGrid.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.grids.MergeGrid.subdomain">
 <span class="sig-name descname"><span class="pre">subdomain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sector</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.grids.MergeGrid.subdomain" title="Link to this definition">#</a></dt>
@@ -1912,7 +1974,7 @@ All positions’ coordinates are in meters by default (<a class="reference inter
 <dl class="py class">
 <dt class="sig sig-object py" id="acoular.grids.Sector">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">acoular.grids.</span></span><span class="sig-name descname"><span class="pre">Sector</span></span><a class="headerlink" href="#acoular.grids.Sector" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.enthought.com/traits/traits_api_reference/has_traits.html#traits.has_traits.ABCHasStrictTraits" title="(in traits v7.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABCHasStrictTraits</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="acoular.base.html#acoular.base.AcoularBase" title="acoular.base.AcoularBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">AcoularBase</span></code></a></p>
 <p>Abstract base class for all sector types.</p>
 <p>The <a class="reference internal" href="#acoular.grids.Sector" title="acoular.grids.Sector"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sector</span></code></a> class defines the common interface for all sector implementations. It serves
 as the base class for creating diverse sector geometries, each capable of determining whether
@@ -1957,6 +2019,15 @@ column in <code class="docutils literal notranslate"><span class="pre">pos</span
 <span class="go">array([ True,  True])</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.Sector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.Sector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 </dd></dl>
@@ -2029,6 +2100,15 @@ column in <code class="docutils literal notranslate"><span class="pre">pos</span
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.SingleSector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.SingleSector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2096,6 +2176,15 @@ lie within the given sector.</p>
 <span class="go">array([False, False, False,  True])</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.RectSector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.RectSector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2177,6 +2266,15 @@ otherwise <code class="docutils literal notranslate"><span class="pre">False</sp
 <span class="go">array([False, False, False, False, False, False, False,  True])</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.RectSector3D.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.RectSector3D.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2295,6 +2393,15 @@ otherwise <code class="docutils literal notranslate"><span class="pre">False</sp
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.CircSector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.CircSector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.grids.CircSector.include_border">
 <span class="sig-name descname"><span class="pre">include_border</span></span><a class="headerlink" href="#acoular.grids.CircSector.include_border" title="Link to this definition">#</a></dt>
@@ -2374,6 +2481,15 @@ polygon sector. <code class="docutils literal notranslate"><span class="pre">Tru
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.PolySector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.PolySector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.grids.PolySector.include_border">
 <span class="sig-name descname"><span class="pre">include_border</span></span><a class="headerlink" href="#acoular.grids.PolySector.include_border" title="Link to this definition">#</a></dt>
@@ -2449,6 +2565,15 @@ lie within the given sector.</p>
 <span class="go">array([False, False, False, False,  True,  True, False,  True,  True])</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.ConvexSector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.ConvexSector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2529,6 +2654,15 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.grids.MultiSector.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.grids.MultiSector.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -2588,6 +2722,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Grid.digest"><code class="docutils literal notranslate"><span class="pre">Grid.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Grid.subdomain"><code class="docutils literal notranslate"><span class="pre">Grid.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Grid.export_gpos"><code class="docutils literal notranslate"><span class="pre">Grid.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Grid.logger"><code class="docutils literal notranslate"><span class="pre">Grid.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid"><code class="docutils literal notranslate"><span class="pre">RectGrid</span></code></a><ul class="nav section-nav flex-column">
@@ -2604,6 +2739,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.index"><code class="docutils literal notranslate"><span class="pre">RectGrid.index()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.indices"><code class="docutils literal notranslate"><span class="pre">RectGrid.indices()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.export_gpos"><code class="docutils literal notranslate"><span class="pre">RectGrid.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.logger"><code class="docutils literal notranslate"><span class="pre">RectGrid.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.subdomain"><code class="docutils literal notranslate"><span class="pre">RectGrid.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.size"><code class="docutils literal notranslate"><span class="pre">RectGrid.size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid.shape"><code class="docutils literal notranslate"><span class="pre">RectGrid.shape</span></code></a></li>
@@ -2621,6 +2757,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.index"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.index()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.indices"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.indices()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.export_gpos"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.logger"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.subdomain"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.x_min"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.x_min</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectGrid3D.x_max"><code class="docutils literal notranslate"><span class="pre">RectGrid3D.x_max</span></code></a></li>
@@ -2638,6 +2775,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.subgrids"><code class="docutils literal notranslate"><span class="pre">ImportGrid.subgrids</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.digest"><code class="docutils literal notranslate"><span class="pre">ImportGrid.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.export_gpos"><code class="docutils literal notranslate"><span class="pre">ImportGrid.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.logger"><code class="docutils literal notranslate"><span class="pre">ImportGrid.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.subdomain"><code class="docutils literal notranslate"><span class="pre">ImportGrid.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.size"><code class="docutils literal notranslate"><span class="pre">ImportGrid.size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ImportGrid.shape"><code class="docutils literal notranslate"><span class="pre">ImportGrid.shape</span></code></a></li>
@@ -2653,6 +2791,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.pos"><code class="docutils literal notranslate"><span class="pre">LineGrid.pos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.digest"><code class="docutils literal notranslate"><span class="pre">LineGrid.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.export_gpos"><code class="docutils literal notranslate"><span class="pre">LineGrid.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.logger"><code class="docutils literal notranslate"><span class="pre">LineGrid.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.subdomain"><code class="docutils literal notranslate"><span class="pre">LineGrid.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.LineGrid.shape"><code class="docutils literal notranslate"><span class="pre">LineGrid.shape</span></code></a></li>
 </ul>
@@ -2663,6 +2802,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.subgrids"><code class="docutils literal notranslate"><span class="pre">MergeGrid.subgrids</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.digest"><code class="docutils literal notranslate"><span class="pre">MergeGrid.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.export_gpos"><code class="docutils literal notranslate"><span class="pre">MergeGrid.export_gpos()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.logger"><code class="docutils literal notranslate"><span class="pre">MergeGrid.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.subdomain"><code class="docutils literal notranslate"><span class="pre">MergeGrid.subdomain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.size"><code class="docutils literal notranslate"><span class="pre">MergeGrid.size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MergeGrid.shape"><code class="docutils literal notranslate"><span class="pre">MergeGrid.shape</span></code></a></li>
@@ -2671,6 +2811,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Sector"><code class="docutils literal notranslate"><span class="pre">Sector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Sector.contains"><code class="docutils literal notranslate"><span class="pre">Sector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.Sector.logger"><code class="docutils literal notranslate"><span class="pre">Sector.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.SingleSector"><code class="docutils literal notranslate"><span class="pre">SingleSector</span></code></a><ul class="nav section-nav flex-column">
@@ -2678,6 +2819,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.SingleSector.abs_tol"><code class="docutils literal notranslate"><span class="pre">SingleSector.abs_tol</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.SingleSector.default_nearest"><code class="docutils literal notranslate"><span class="pre">SingleSector.default_nearest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.SingleSector.contains"><code class="docutils literal notranslate"><span class="pre">SingleSector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.SingleSector.logger"><code class="docutils literal notranslate"><span class="pre">SingleSector.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector"><code class="docutils literal notranslate"><span class="pre">RectSector</span></code></a><ul class="nav section-nav flex-column">
@@ -2686,6 +2828,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.y_min"><code class="docutils literal notranslate"><span class="pre">RectSector.y_min</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.y_max"><code class="docutils literal notranslate"><span class="pre">RectSector.y_max</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.contains"><code class="docutils literal notranslate"><span class="pre">RectSector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.logger"><code class="docutils literal notranslate"><span class="pre">RectSector.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.include_border"><code class="docutils literal notranslate"><span class="pre">RectSector.include_border</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.abs_tol"><code class="docutils literal notranslate"><span class="pre">RectSector.abs_tol</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector.default_nearest"><code class="docutils literal notranslate"><span class="pre">RectSector.default_nearest</span></code></a></li>
@@ -2695,6 +2838,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.z_min"><code class="docutils literal notranslate"><span class="pre">RectSector3D.z_min</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.z_max"><code class="docutils literal notranslate"><span class="pre">RectSector3D.z_max</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.contains"><code class="docutils literal notranslate"><span class="pre">RectSector3D.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.logger"><code class="docutils literal notranslate"><span class="pre">RectSector3D.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.x_min"><code class="docutils literal notranslate"><span class="pre">RectSector3D.x_min</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.x_max"><code class="docutils literal notranslate"><span class="pre">RectSector3D.x_max</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.RectSector3D.y_min"><code class="docutils literal notranslate"><span class="pre">RectSector3D.y_min</span></code></a></li>
@@ -2709,6 +2853,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.y"><code class="docutils literal notranslate"><span class="pre">CircSector.y</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.r"><code class="docutils literal notranslate"><span class="pre">CircSector.r</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.contains"><code class="docutils literal notranslate"><span class="pre">CircSector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.logger"><code class="docutils literal notranslate"><span class="pre">CircSector.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.include_border"><code class="docutils literal notranslate"><span class="pre">CircSector.include_border</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.abs_tol"><code class="docutils literal notranslate"><span class="pre">CircSector.abs_tol</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.CircSector.default_nearest"><code class="docutils literal notranslate"><span class="pre">CircSector.default_nearest</span></code></a></li>
@@ -2717,6 +2862,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector"><code class="docutils literal notranslate"><span class="pre">PolySector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.edges"><code class="docutils literal notranslate"><span class="pre">PolySector.edges</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.contains"><code class="docutils literal notranslate"><span class="pre">PolySector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.logger"><code class="docutils literal notranslate"><span class="pre">PolySector.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.include_border"><code class="docutils literal notranslate"><span class="pre">PolySector.include_border</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.abs_tol"><code class="docutils literal notranslate"><span class="pre">PolySector.abs_tol</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.PolySector.default_nearest"><code class="docutils literal notranslate"><span class="pre">PolySector.default_nearest</span></code></a></li>
@@ -2725,6 +2871,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.edges"><code class="docutils literal notranslate"><span class="pre">ConvexSector.edges</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.contains"><code class="docutils literal notranslate"><span class="pre">ConvexSector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.logger"><code class="docutils literal notranslate"><span class="pre">ConvexSector.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.include_border"><code class="docutils literal notranslate"><span class="pre">ConvexSector.include_border</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.abs_tol"><code class="docutils literal notranslate"><span class="pre">ConvexSector.abs_tol</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.ConvexSector.default_nearest"><code class="docutils literal notranslate"><span class="pre">ConvexSector.default_nearest</span></code></a></li>
@@ -2733,6 +2880,7 @@ of the defined sectors. <code class="docutils literal notranslate"><span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MultiSector"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MultiSector.sectors"><code class="docutils literal notranslate"><span class="pre">MultiSector.sectors</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MultiSector.contains"><code class="docutils literal notranslate"><span class="pre">MultiSector.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.grids.MultiSector.logger"><code class="docutils literal notranslate"><span class="pre">MultiSector.logger</span></code></a></li>
 </ul>
 </li>
 </ul>

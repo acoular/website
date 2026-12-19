@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -540,6 +541,12 @@
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -663,6 +670,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -893,8 +901,8 @@ If the source object does not have a basename, uses the alternative basename.</p
 <span class="sig-prename descclassname"><span class="pre">acoular.tools.utils.</span></span><span class="sig-name descname"><span class="pre">mole_fraction_of_water_vapor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101325</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.tools.utils.mole_fraction_of_water_vapor" title="Link to this definition">#</a></dt>
 <dd><p>Mole fraction of water vapor in the air for real gases.</p>
 <p>Calculates the mole fraction of water vapor in air from the relative humidity,
-based on the equations provided in the appendix of <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../../literature/index.html#id3" title="Owen Cramer. The variation of the specific heat ratio and the speed of sound in air with temperature, pressure, humidity, and CO2 concentration. The Journal of the Acoustical Society of America, 93(5):2510–2516, May 1993. doi:10.1121/1.405827.">20</a>]</span> and
-the enhancement factors from <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../../literature/index.html#id2" title="R S Davis. Equation for the determination of the density of moist air (1981/91). Metrologia, 29(1):67–70, 1992. doi:10.1088/0026-1394/29/1/008.">21</a>]</span>.</p>
+based on the equations in the appendix of <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../../literature/index.html#id3" title="Owen Cramer. The variation of the specific heat ratio and the speed of sound in air with temperature, pressure, humidity, and CO2 concentration. The Journal of the Acoustical Society of America, 93(5):2510–2516, May 1993. doi:10.1121/1.405827.">20</a>]</span>, with saturation
+vapor pressure coefficients from <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../../literature/index.html#id2" title="R S Davis. Equation for the determination of the density of moist air (1981/91). Metrologia, 29(1):67–70, 1992. doi:10.1088/0026-1394/29/1/008.">21</a>]</span>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -920,11 +928,12 @@ the enhancement factors from <span class="bibtex-citation" id="id3">[<a class="r
 <dl>
 <dt>where:</dt><dd><ul>
 <li><p><span class="math notranslate nohighlight">\(h\)</span> is the relative humidity as a fraction [0,1].</p></li>
-<li><p><span class="math notranslate nohighlight">\(f\)</span> is the enhancement factor:</p>
+<li><p><span class="math notranslate nohighlight">\(f\)</span> is the enhancement factor, with <span class="math notranslate nohighlight">\(p\)</span> in Pa and
+<span class="math notranslate nohighlight">\(t_\mathrm{C} = t - 273.15\)</span> in °C:</p>
 <div class="math notranslate nohighlight">
-\[f = 1.00062 + 3.14 \times 10^{-8} \cdot p + 5.6 \times 10^{-7} \cdot t^2.\]</div>
+\[f = 1.00062 + 3.14 \times 10^{-8} \cdot p + 5.6 \times 10^{-7} \cdot t_\mathrm{C}^2.\]</div>
 </li>
-<li><p><span class="math notranslate nohighlight">\(p_{sv}\)</span> is the saturation vapor pressure of water vapor in air:</p>
+<li><p><span class="math notranslate nohighlight">\(p_{sv}\)</span> is the saturation vapor pressure in Pa, with <span class="math notranslate nohighlight">\(t\)</span> in K:</p>
 <div class="math notranslate nohighlight">
 \[p_{sv} = \exp(A \cdot t^2 + B \cdot t + C + \frac{D}{t}),\]</div>
 <p>with the updated coefficients from <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../../../literature/index.html#id2" title="R S Davis. Equation for the determination of the density of moist air (1981/91). Metrologia, 29(1):67–70, 1992. doi:10.1088/0026-1394/29/1/008.">21</a>]</span>:</p>

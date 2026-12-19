@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -540,6 +541,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -663,6 +670,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -968,6 +976,15 @@ The result is an array of</p>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.Environment.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.Environment.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1041,6 +1058,15 @@ adjustment depends on the Mach number <a class="reference internal" href="#acoul
 and the flow direction <a class="reference internal" href="#acoular.environments.UniformFlowEnvironment.fdv" title="acoular.environments.UniformFlowEnvironment.fdv"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fdv</span></code></a>.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.UniformFlowEnvironment.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.UniformFlowEnvironment.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.environments.UniformFlowEnvironment.c">
 <span class="sig-name descname"><span class="pre">c</span></span><a class="headerlink" href="#acoular.environments.UniformFlowEnvironment.c" title="Link to this definition">#</a></dt>
@@ -1080,6 +1106,15 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.FlowField.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.FlowField.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1181,6 +1216,15 @@ with respect to the spatial coordinates.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.SlotJet.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.SlotJet.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1279,6 +1323,15 @@ with respect to the spatial coordinates.</p></li>
 <li><p>If the radial distance <cite>r</cite> from the jet axis is zero, the derivatives with respect
 to <cite>y</cite> and <cite>z</cite> are set to zero to avoid division by zero.</p></li>
 </ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.OpenJet.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.OpenJet.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1382,6 +1435,15 @@ respect to the spatial coordinates <span class="math notranslate nohighlight">\(
 <p class="rubric">Notes</p>
 <p>The Jacobian matrix is constant for this flow field and represents the linear relationship
 between the velocity components and spatial coordinates in the x-y plane.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.RotatingFlow.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.RotatingFlow.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1585,6 +1647,15 @@ within the computed ray trajectories.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.environments.GeneralFlowEnvironment.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.environments.GeneralFlowEnvironment.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.environments.GeneralFlowEnvironment.c">
 <span class="sig-name descname"><span class="pre">c</span></span><a class="headerlink" href="#acoular.environments.GeneralFlowEnvironment.c" title="Link to this definition">#</a></dt>
@@ -1658,6 +1729,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.Environment.c"><code class="docutils literal notranslate"><span class="pre">Environment.c</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.Environment.roi"><code class="docutils literal notranslate"><span class="pre">Environment.roi</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.Environment.apparent_r"><code class="docutils literal notranslate"><span class="pre">Environment.apparent_r()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.Environment.logger"><code class="docutils literal notranslate"><span class="pre">Environment.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment</span></code></a><ul class="nav section-nav flex-column">
@@ -1665,6 +1737,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.fdv"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.fdv</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.digest"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.apparent_r"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.apparent_r()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.logger"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.c"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.c</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.UniformFlowEnvironment.roi"><code class="docutils literal notranslate"><span class="pre">UniformFlowEnvironment.roi</span></code></a></li>
 </ul>
@@ -1672,6 +1745,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.FlowField"><code class="docutils literal notranslate"><span class="pre">FlowField</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.FlowField.digest"><code class="docutils literal notranslate"><span class="pre">FlowField.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.FlowField.v"><code class="docutils literal notranslate"><span class="pre">FlowField.v()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.FlowField.logger"><code class="docutils literal notranslate"><span class="pre">FlowField.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.SlotJet"><code class="docutils literal notranslate"><span class="pre">SlotJet</span></code></a><ul class="nav section-nav flex-column">
@@ -1683,6 +1757,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.SlotJet.l"><code class="docutils literal notranslate"><span class="pre">SlotJet.l</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.SlotJet.digest"><code class="docutils literal notranslate"><span class="pre">SlotJet.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.SlotJet.v"><code class="docutils literal notranslate"><span class="pre">SlotJet.v()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.SlotJet.logger"><code class="docutils literal notranslate"><span class="pre">SlotJet.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.OpenJet"><code class="docutils literal notranslate"><span class="pre">OpenJet</span></code></a><ul class="nav section-nav flex-column">
@@ -1692,6 +1767,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.OpenJet.l"><code class="docutils literal notranslate"><span class="pre">OpenJet.l</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.OpenJet.digest"><code class="docutils literal notranslate"><span class="pre">OpenJet.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.OpenJet.v"><code class="docutils literal notranslate"><span class="pre">OpenJet.v()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.OpenJet.logger"><code class="docutils literal notranslate"><span class="pre">OpenJet.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.RotatingFlow"><code class="docutils literal notranslate"><span class="pre">RotatingFlow</span></code></a><ul class="nav section-nav flex-column">
@@ -1701,6 +1777,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.RotatingFlow.digest"><code class="docutils literal notranslate"><span class="pre">RotatingFlow.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.RotatingFlow.omega"><code class="docutils literal notranslate"><span class="pre">RotatingFlow.omega</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.RotatingFlow.v"><code class="docutils literal notranslate"><span class="pre">RotatingFlow.v()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.RotatingFlow.logger"><code class="docutils literal notranslate"><span class="pre">RotatingFlow.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.spiral_sphere"><code class="docutils literal notranslate"><span class="pre">spiral_sphere()</span></code></a></li>
@@ -1712,6 +1789,7 @@ Default is <a class="reference external" href="https://docs.python.org/3/builtin
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.idict"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.idict</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.apparent_r"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.apparent_r()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.get_interpolator"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.get_interpolator()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.logger"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.c"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.c</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.environments.GeneralFlowEnvironment.roi"><code class="docutils literal notranslate"><span class="pre">GeneralFlowEnvironment.roi</span></code></a></li>
 </ul>

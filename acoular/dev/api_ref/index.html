@@ -71,11 +71,11 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="aiaa" href="generated/acoular.aiaa.html" />
-    <link rel="prev" title="Caching" href="../user_guide/caching.html" />
+    <link rel="prev" title="Logging and progress" href="../user_guide/logging.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -539,6 +540,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="generated/acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="generated/acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -662,6 +669,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -792,34 +800,37 @@
 <tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.grids.html#module-acoular.grids" title="acoular.grids"><code class="xref py py-obj docutils literal notranslate"><span class="pre">grids</span></code></a></p></td>
 <td><p>Implement support for multidimensional grids and integration sectors.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.microphones.html#module-acoular.microphones" title="acoular.microphones"><code class="xref py py-obj docutils literal notranslate"><span class="pre">microphones</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.logger.html#module-acoular.logger" title="acoular.logger"><code class="xref py py-obj docutils literal notranslate"><span class="pre">logger</span></code></a></p></td>
+<td><p>Standard logging and optional live progress for Acoular.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.microphones.html#module-acoular.microphones" title="acoular.microphones"><code class="xref py py-obj docutils literal notranslate"><span class="pre">microphones</span></code></a></p></td>
 <td><p>Implements support for array microphone arrangements.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.process.html#module-acoular.process" title="acoular.process"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.process.html#module-acoular.process" title="acoular.process"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process</span></code></a></p></td>
 <td><p>General purpose blockwise processing methods independent of the domain (time or frequency).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.sdinput.html#module-acoular.sdinput" title="acoular.sdinput"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sdinput</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.sdinput.html#module-acoular.sdinput" title="acoular.sdinput"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sdinput</span></code></a></p></td>
 <td><p>Input from soundcard hardware using the SoundDevice library.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.signals.html#module-acoular.signals" title="acoular.signals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">signals</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.signals.html#module-acoular.signals" title="acoular.signals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">signals</span></code></a></p></td>
 <td><p>Implements signal generators for the simulation of acoustic sources.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.sources.html#module-acoular.sources" title="acoular.sources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sources</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.sources.html#module-acoular.sources" title="acoular.sources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sources</span></code></a></p></td>
 <td><p>Measured multichannel data management and simulation of acoustic sources.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.spectra.html#module-acoular.spectra" title="acoular.spectra"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectra</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.spectra.html#module-acoular.spectra" title="acoular.spectra"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectra</span></code></a></p></td>
 <td><p>Estimation of power spectra and related tools.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.tbeamform.html#module-acoular.tbeamform" title="acoular.tbeamform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tbeamform</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.tbeamform.html#module-acoular.tbeamform" title="acoular.tbeamform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tbeamform</span></code></a></p></td>
 <td><p>Implements beamformers in the time domain.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.tools.html#module-acoular.tools" title="acoular.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.tools.html#module-acoular.tools" title="acoular.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
 <td><p>Useful tools for Acoular.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.tprocess.html#module-acoular.tprocess" title="acoular.tprocess"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tprocess</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.tprocess.html#module-acoular.tprocess" title="acoular.tprocess"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tprocess</span></code></a></p></td>
 <td><p>Implement blockwise processing in the time domain.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/acoular.trajectory.html#module-acoular.trajectory" title="acoular.trajectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/acoular.trajectory.html#module-acoular.trajectory" title="acoular.trajectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory</span></code></a></p></td>
 <td><p>Implements the definition of trajectories.</p></td>
 </tr>
 </tbody>
@@ -839,12 +850,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../user_guide/caching.html"
+       href="../user_guide/logging.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Caching</p>
+        <p class="prev-next-title">Logging and progress</p>
       </div>
     </a>
     <a class="right-next"

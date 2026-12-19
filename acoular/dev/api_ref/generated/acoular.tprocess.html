@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -540,6 +541,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -663,6 +670,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -945,6 +953,15 @@ the <a class="reference internal" href="#acoular.tprocess.MaskedTimeOut.source" 
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.MaskedTimeOut.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.MaskedTimeOut.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.MaskedTimeOut.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.MaskedTimeOut.sample_freq" title="Link to this definition">#</a></dt>
@@ -1028,6 +1045,15 @@ weights cannot be broadcasted properly.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.ChannelMixer.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.ChannelMixer.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.ChannelMixer.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.ChannelMixer.sample_freq" title="Link to this definition">#</a></dt>
@@ -1093,7 +1119,7 @@ negative extrema at <span class="math notranslate nohighlight">\(-800\)</span>. 
 <dt class="sig sig-object py" id="acoular.tprocess.Trigger.max_variation_of_duration">
 <span class="sig-name descname"><span class="pre">max_variation_of_duration</span></span><a class="headerlink" href="#acoular.tprocess.Trigger.max_variation_of_duration" title="Link to this definition">#</a></dt>
 <dd><p>The maximum allowable variation in duration between two trigger instances. If any revolution
-exceeds this variation threshold, a warning is issued. Default is <code class="docutils literal notranslate"><span class="pre">0.02</span></code>.</p>
+exceeds this variation threshold, a WARNING is logged. Default is <code class="docutils literal notranslate"><span class="pre">0.02</span></code>.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1170,11 +1196,18 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd>
 </dl>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
+<p class="rubric">Notes</p>
 <p>This method is not implemented for trigger-based transformations.
-A warning is issued, indicating that data is passed unprocessed.</p>
-</div>
+A WARNING is logged, indicating that data is passed unprocessed.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.Trigger.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.Trigger.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1273,6 +1306,15 @@ It is computed based on the trigger intervals. (read-only)</p>
 <span class="sig-name descname"><span class="pre">angle</span></span><a class="headerlink" href="#acoular.tprocess.AngleTracker.angle" title="Link to this definition">#</a></dt>
 <dd><p>Computed rotation angle (in radians) for each sample.
 It is interpolated from the trigger data. (read-only)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.AngleTracker.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.AngleTracker.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1566,6 +1608,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.SpatialInterpolator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.SpatialInterpolator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1625,6 +1676,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.SpatialInterpolatorRotation.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.SpatialInterpolatorRotation.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1827,6 +1887,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.SpatialInterpolatorConstantRotation.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2075,6 +2144,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.Mixer.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.Mixer.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2129,6 +2207,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.TimePower.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.TimePower.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2206,6 +2293,15 @@ recalculated by summing the previous cumulative value and the new samples, then 
 the total number of samples up to that point.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.TimeCumAverage.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.TimeCumAverage.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.TimeCumAverage.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.TimeCumAverage.sample_freq" title="Link to this definition">#</a></dt>
@@ -2280,6 +2376,15 @@ The <a class="reference internal" href="#acoular.tprocess.TimeReverse.result" ti
 in reverse order, yielding the time-reversed signal in blocks. The first block yielded
 corresponds to the last block of the source signal, and so on, until the entire signal has
 been processed in reverse.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.TimeReverse.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.TimeReverse.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2366,6 +2471,15 @@ a multiple of <code class="docutils literal notranslate"><span class="pre">num</
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.Filter.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.Filter.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.Filter.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.Filter.sample_freq" title="Link to this definition">#</a></dt>
@@ -2446,6 +2560,15 @@ Default is <code class="docutils literal notranslate"><span class="pre">3</span>
 <dt class="sig sig-object py" id="acoular.tprocess.FiltOctave.digest">
 <span class="sig-name descname"><span class="pre">digest</span></span><a class="headerlink" href="#acoular.tprocess.FiltOctave.digest" title="Link to this definition">#</a></dt>
 <dd><p>A unique identifier for the filter, based on its properties. (read-only)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.FiltOctave.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.FiltOctave.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2571,6 +2694,15 @@ streaming or real-time applications.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.FiltFiltOctave.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.FiltFiltOctave.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.FiltFiltOctave.band">
 <span class="sig-name descname"><span class="pre">band</span></span><a class="headerlink" href="#acoular.tprocess.FiltFiltOctave.band" title="Link to this definition">#</a></dt>
@@ -2662,6 +2794,15 @@ flexibility.</p>
 <dt class="sig sig-object py" id="acoular.tprocess.TimeExpAverage.digest">
 <span class="sig-name descname"><span class="pre">digest</span></span><a class="headerlink" href="#acoular.tprocess.TimeExpAverage.digest" title="Link to this definition">#</a></dt>
 <dd><p>A unique identifier for the filter, based on its properties. (read-only)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.TimeExpAverage.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.TimeExpAverage.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2762,6 +2903,15 @@ dynamically computed based on <a class="reference internal" href="#acoular.tproc
 <dt class="sig sig-object py" id="acoular.tprocess.FiltFreqWeight.digest">
 <span class="sig-name descname"><span class="pre">digest</span></span><a class="headerlink" href="#acoular.tprocess.FiltFreqWeight.digest" title="Link to this definition">#</a></dt>
 <dd><p>A unique identifier for the filter, based on its properties. (read-only)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.FiltFreqWeight.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.FiltFreqWeight.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2900,6 +3050,15 @@ gives direct access to the data by sample, band, and source channel.</p>
 <a class="reference internal" href="#acoular.tprocess.FilterBank.sos" title="acoular.tprocess.FilterBank.sos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">sos</span></code></a>. Each block corresponds to the filtered samples for each frequency band.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.FilterBank.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.FilterBank.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.FilterBank.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.FilterBank.sample_freq" title="Link to this definition">#</a></dt>
@@ -2986,6 +3145,15 @@ and <a class="reference internal" href="#acoular.tprocess.OctaveFilterBank.fract
 <dt class="sig sig-object py" id="acoular.tprocess.OctaveFilterBank.digest">
 <span class="sig-name descname"><span class="pre">digest</span></span><a class="headerlink" href="#acoular.tprocess.OctaveFilterBank.digest" title="Link to this definition">#</a></dt>
 <dd><p>A unique identifier for the filter, based on its properties. (read-only)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.OctaveFilterBank.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.OctaveFilterBank.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -3137,9 +3305,6 @@ allowing for streaming or real-time processing.</p>
 <dd class="field-odd"><dl class="simple">
 <dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If no channels are specified for output.</p>
 </dd>
-<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Warning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Warning</span></code></a></dt><dd><p>If more than two channels are specified, or if the sample frequency is not an integer.
-Also warns if clipping occurs due to data range limitations.</p>
-</dd>
 </dl>
 </dd>
 </dl>
@@ -3150,6 +3315,9 @@ Also warns if clipping occurs due to data range limitations.</p>
 </dd>
 </dl>
 </div>
+<p class="rubric">Notes</p>
+<p>WARNING logs report more than two output channels, rounding a non-integer
+sample frequency, or clipping due to data range limitations.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -3167,6 +3335,15 @@ scaling settings. If no file name is specified, a name is generated automaticall
 </dd>
 </dl>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.WriteWAV.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.WriteWAV.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3338,6 +3515,15 @@ samples will be written to the file.</p></li>
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.WriteH5.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.WriteH5.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.WriteH5.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.WriteH5.sample_freq" title="Link to this definition">#</a></dt>
@@ -3448,6 +3634,15 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 </ul>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.tprocess.TimeConvolve.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.tprocess.TimeConvolve.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="acoular.tprocess.TimeConvolve.sample_freq">
 <span class="sig-name descname"><span class="pre">sample_freq</span></span><a class="headerlink" href="#acoular.tprocess.TimeConvolve.sample_freq" title="Link to this definition">#</a></dt>
@@ -3529,6 +3724,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.MaskedTimeOut.num_samples"><code class="docutils literal notranslate"><span class="pre">MaskedTimeOut.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.MaskedTimeOut.digest"><code class="docutils literal notranslate"><span class="pre">MaskedTimeOut.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.MaskedTimeOut.result"><code class="docutils literal notranslate"><span class="pre">MaskedTimeOut.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.MaskedTimeOut.logger"><code class="docutils literal notranslate"><span class="pre">MaskedTimeOut.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.MaskedTimeOut.sample_freq"><code class="docutils literal notranslate"><span class="pre">MaskedTimeOut.sample_freq</span></code></a></li>
 </ul>
 </li>
@@ -3538,6 +3734,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.num_channels"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.digest"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.result"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.logger"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.sample_freq"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.ChannelMixer.num_samples"><code class="docutils literal notranslate"><span class="pre">ChannelMixer.num_samples</span></code></a></li>
 </ul>
@@ -3552,6 +3749,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.trigger_data"><code class="docutils literal notranslate"><span class="pre">Trigger.trigger_data</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.digest"><code class="docutils literal notranslate"><span class="pre">Trigger.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.result"><code class="docutils literal notranslate"><span class="pre">Trigger.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.logger"><code class="docutils literal notranslate"><span class="pre">Trigger.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.sample_freq"><code class="docutils literal notranslate"><span class="pre">Trigger.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.num_channels"><code class="docutils literal notranslate"><span class="pre">Trigger.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Trigger.num_samples"><code class="docutils literal notranslate"><span class="pre">Trigger.num_samples</span></code></a></li>
@@ -3567,6 +3765,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.rpm"><code class="docutils literal notranslate"><span class="pre">AngleTracker.rpm</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.average_rpm"><code class="docutils literal notranslate"><span class="pre">AngleTracker.average_rpm</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.angle"><code class="docutils literal notranslate"><span class="pre">AngleTracker.angle</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.logger"><code class="docutils literal notranslate"><span class="pre">AngleTracker.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.result"><code class="docutils literal notranslate"><span class="pre">AngleTracker.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.source"><code class="docutils literal notranslate"><span class="pre">AngleTracker.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.AngleTracker.start"><code class="docutils literal notranslate"><span class="pre">AngleTracker.start</span></code></a></li>
@@ -3596,12 +3795,14 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolator.digest"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolator.sinc_mic"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolator.sinc_mic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolator.result"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolator.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolator.logger"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolator.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.angle_source"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.angle_source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.digest"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.result"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.logger"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.sinc_mic"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.sinc_mic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.source"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorRotation.mics"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorRotation.mics</span></code></a></li>
@@ -3621,6 +3822,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.rotational_speed"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.rotational_speed</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.digest"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.result"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.logger"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.sinc_mic"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.sinc_mic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.source"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.SpatialInterpolatorConstantRotation.mics"><code class="docutils literal notranslate"><span class="pre">SpatialInterpolatorConstantRotation.mics</span></code></a></li>
@@ -3646,11 +3848,13 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Mixer.digest"><code class="docutils literal notranslate"><span class="pre">Mixer.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Mixer.validate_sources"><code class="docutils literal notranslate"><span class="pre">Mixer.validate_sources()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Mixer.result"><code class="docutils literal notranslate"><span class="pre">Mixer.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Mixer.logger"><code class="docutils literal notranslate"><span class="pre">Mixer.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower"><code class="docutils literal notranslate"><span class="pre">TimePower</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.source"><code class="docutils literal notranslate"><span class="pre">TimePower.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.result"><code class="docutils literal notranslate"><span class="pre">TimePower.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.logger"><code class="docutils literal notranslate"><span class="pre">TimePower.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimePower.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.num_channels"><code class="docutils literal notranslate"><span class="pre">TimePower.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimePower.num_samples"><code class="docutils literal notranslate"><span class="pre">TimePower.num_samples</span></code></a></li>
@@ -3660,6 +3864,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.source"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.result"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.logger"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.num_channels"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeCumAverage.num_samples"><code class="docutils literal notranslate"><span class="pre">TimeCumAverage.num_samples</span></code></a></li>
@@ -3669,6 +3874,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse"><code class="docutils literal notranslate"><span class="pre">TimeReverse</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.source"><code class="docutils literal notranslate"><span class="pre">TimeReverse.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.result"><code class="docutils literal notranslate"><span class="pre">TimeReverse.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.logger"><code class="docutils literal notranslate"><span class="pre">TimeReverse.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimeReverse.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.num_channels"><code class="docutils literal notranslate"><span class="pre">TimeReverse.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeReverse.num_samples"><code class="docutils literal notranslate"><span class="pre">TimeReverse.num_samples</span></code></a></li>
@@ -3679,6 +3885,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.source"><code class="docutils literal notranslate"><span class="pre">Filter.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.sos"><code class="docutils literal notranslate"><span class="pre">Filter.sos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.result"><code class="docutils literal notranslate"><span class="pre">Filter.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.logger"><code class="docutils literal notranslate"><span class="pre">Filter.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.sample_freq"><code class="docutils literal notranslate"><span class="pre">Filter.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.num_channels"><code class="docutils literal notranslate"><span class="pre">Filter.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.Filter.num_samples"><code class="docutils literal notranslate"><span class="pre">Filter.num_samples</span></code></a></li>
@@ -3691,6 +3898,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.order"><code class="docutils literal notranslate"><span class="pre">FiltOctave.order</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.sos"><code class="docutils literal notranslate"><span class="pre">FiltOctave.sos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.digest"><code class="docutils literal notranslate"><span class="pre">FiltOctave.digest</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.logger"><code class="docutils literal notranslate"><span class="pre">FiltOctave.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.result"><code class="docutils literal notranslate"><span class="pre">FiltOctave.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.source"><code class="docutils literal notranslate"><span class="pre">FiltOctave.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltOctave.sample_freq"><code class="docutils literal notranslate"><span class="pre">FiltOctave.sample_freq</span></code></a></li>
@@ -3702,6 +3910,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.order"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.order</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.digest"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.result"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.logger"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.band"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.band</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.fraction"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.fraction</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFiltOctave.sos"><code class="docutils literal notranslate"><span class="pre">FiltFiltOctave.sos</span></code></a></li>
@@ -3715,6 +3924,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.weight"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.weight</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.sos"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.sos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.digest"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.digest</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.logger"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.result"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.source"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeExpAverage.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimeExpAverage.sample_freq</span></code></a></li>
@@ -3726,6 +3936,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.weight"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.weight</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.sos"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.sos</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.digest"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.digest</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.logger"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.result"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.source"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FiltFreqWeight.sample_freq"><code class="docutils literal notranslate"><span class="pre">FiltFreqWeight.sample_freq</span></code></a></li>
@@ -3740,6 +3951,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.num_bands"><code class="docutils literal notranslate"><span class="pre">FilterBank.num_bands</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.num_channels"><code class="docutils literal notranslate"><span class="pre">FilterBank.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.result"><code class="docutils literal notranslate"><span class="pre">FilterBank.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.logger"><code class="docutils literal notranslate"><span class="pre">FilterBank.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.sample_freq"><code class="docutils literal notranslate"><span class="pre">FilterBank.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.num_samples"><code class="docutils literal notranslate"><span class="pre">FilterBank.num_samples</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.FilterBank.digest"><code class="docutils literal notranslate"><span class="pre">FilterBank.digest</span></code></a></li>
@@ -3753,6 +3965,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.bands"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.bands</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.num_bands"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.num_bands</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.digest"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.digest</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.logger"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.result"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.source"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.source</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.OctaveFilterBank.sos"><code class="docutils literal notranslate"><span class="pre">OctaveFilterBank.sos</span></code></a></li>
@@ -3770,6 +3983,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.digest"><code class="docutils literal notranslate"><span class="pre">WriteWAV.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.result"><code class="docutils literal notranslate"><span class="pre">WriteWAV.result()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.save"><code class="docutils literal notranslate"><span class="pre">WriteWAV.save()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.logger"><code class="docutils literal notranslate"><span class="pre">WriteWAV.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.sample_freq"><code class="docutils literal notranslate"><span class="pre">WriteWAV.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.num_channels"><code class="docutils literal notranslate"><span class="pre">WriteWAV.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteWAV.num_samples"><code class="docutils literal notranslate"><span class="pre">WriteWAV.num_samples</span></code></a></li>
@@ -3788,6 +4002,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.save"><code class="docutils literal notranslate"><span class="pre">WriteH5.save()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.add_metadata"><code class="docutils literal notranslate"><span class="pre">WriteH5.add_metadata()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.result"><code class="docutils literal notranslate"><span class="pre">WriteH5.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.logger"><code class="docutils literal notranslate"><span class="pre">WriteH5.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.sample_freq"><code class="docutils literal notranslate"><span class="pre">WriteH5.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.num_channels"><code class="docutils literal notranslate"><span class="pre">WriteH5.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.WriteH5.num_samples"><code class="docutils literal notranslate"><span class="pre">WriteH5.num_samples</span></code></a></li>
@@ -3799,6 +4014,7 @@ where <a class="reference internal" href="acoular.base.html#acoular.base.Generat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.extend_signal"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.extend_signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.digest"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.result"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.result()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.logger"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.sample_freq"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.num_channels"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.num_channels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.tprocess.TimeConvolve.num_samples"><code class="docutils literal notranslate"><span class="pre">TimeConvolve.num_samples</span></code></a></li>

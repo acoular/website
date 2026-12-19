@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -443,6 +443,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -540,6 +541,12 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -663,6 +670,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -874,6 +882,15 @@ compared to the original <a class="reference internal" href="#acoular.signals.Si
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.SignalGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.SignalGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -921,6 +938,15 @@ that can be characterized by their frequency, phase and amplitude.</p>
 <dt class="sig sig-object py" id="acoular.signals.PeriodicSignalGenerator.signal">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">signal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoular.signals.PeriodicSignalGenerator.signal" title="Link to this definition">#</a></dt>
 <dd><p>Deliver the signal.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.PeriodicSignalGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.PeriodicSignalGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1018,6 +1044,15 @@ to guarantee statistically independent (non-correlated) outputs.</p>
 <dt class="sig sig-object py" id="acoular.signals.NoiseGenerator.signal">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">signal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#acoular.signals.NoiseGenerator.signal" title="Link to this definition">#</a></dt>
 <dd><p>Generate and deliver the periodic signal.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.NoiseGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.NoiseGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1137,6 +1172,15 @@ The length of the array is equal to <a class="reference internal" href="#acoular
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.WNoiseGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.WNoiseGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1264,10 +1308,20 @@ of the array is equal to <a class="reference internal" href="#acoular.signals.Si
 <ul class="simple">
 <li><p>The “depth” parameter controls the number of octaves included in the pink noise
 simulation. If the specified depth exceeds the maximum possible value based on
-the number of samples, it is automatically adjusted, and a warning is printed.</p></li>
+the number of samples, it is automatically adjusted, and a WARNING log
+is emitted.</p></li>
 <li><p>The output signal is scaled to have the same overall level as white noise by dividing
 the result by <code class="docutils literal notranslate"><span class="pre">np.sqrt(depth</span> <span class="pre">+</span> <span class="pre">1.5)</span></code>.</p></li>
 </ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.PNoiseGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.PNoiseGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1456,6 +1510,15 @@ is equal to <a class="reference internal" href="#acoular.signals.SignalGenerator
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.FiltWNoiseGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.FiltWNoiseGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.signals.FiltWNoiseGenerator.usignal">
 <span class="sig-name descname"><span class="pre">usignal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.signals.FiltWNoiseGenerator.usignal" title="Link to this definition">#</a></dt>
@@ -1612,6 +1675,15 @@ The length of the array is equal to <a class="reference internal" href="#acoular
 limited by the Nyquist criterion.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.SineGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.SineGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="acoular.signals.SineGenerator.usignal">
 <span class="sig-name descname"><span class="pre">usignal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#acoular.signals.SineGenerator.usignal" title="Link to this definition">#</a></dt>
@@ -1765,8 +1837,17 @@ matching <a class="reference internal" href="#acoular.signals.GenericSignalGener
 </dl>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A warning is raised if the source has more than one channel.</p>
+<p>A WARNING is logged if the source has more than one channel.</p>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="acoular.signals.GenericSignalGenerator.logger">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#acoular.signals.GenericSignalGenerator.logger" title="Link to this definition">#</a></dt>
+<dd><p>The formatting adapter shared by instances of this concrete class.</p>
+<p>Ownership and default levels are refreshed on access. Saved logger references
+do not trigger another refresh. User subclasses remain under <code class="docutils literal notranslate"><span class="pre">acoular</span></code> so
+the same configuration and fallback apply to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1861,6 +1942,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SignalGenerator.digest"><code class="docutils literal notranslate"><span class="pre">SignalGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SignalGenerator.signal"><code class="docutils literal notranslate"><span class="pre">SignalGenerator.signal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SignalGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">SignalGenerator.usignal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SignalGenerator.logger"><code class="docutils literal notranslate"><span class="pre">SignalGenerator.logger</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator</span></code></a><ul class="nav section-nav flex-column">
@@ -1869,6 +1951,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.amplitude"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.amplitude</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.digest"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.signal"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.logger"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.sample_freq"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PeriodicSignalGenerator.num_samples"><code class="docutils literal notranslate"><span class="pre">PeriodicSignalGenerator.num_samples</span></code></a></li>
@@ -1879,6 +1962,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.seed"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.seed</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.digest"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.signal"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.logger"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.sample_freq"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.sample_freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.NoiseGenerator.num_samples"><code class="docutils literal notranslate"><span class="pre">NoiseGenerator.num_samples</span></code></a></li>
@@ -1887,6 +1971,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.digest"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.signal"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.logger"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.rms"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.rms</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.WNoiseGenerator.seed"><code class="docutils literal notranslate"><span class="pre">WNoiseGenerator.seed</span></code></a></li>
@@ -1898,6 +1983,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.depth"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.depth</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.digest"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.signal"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.logger"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.rms"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.rms</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.PNoiseGenerator.seed"><code class="docutils literal notranslate"><span class="pre">PNoiseGenerator.seed</span></code></a></li>
@@ -1911,6 +1997,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.digest"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.handle_empty_coefficients"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.handle_empty_coefficients()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.signal"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.logger"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.rms"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.rms</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.FiltWNoiseGenerator.seed"><code class="docutils literal notranslate"><span class="pre">FiltWNoiseGenerator.seed</span></code></a></li>
@@ -1921,6 +2008,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator"><code class="docutils literal notranslate"><span class="pre">SineGenerator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.digest"><code class="docutils literal notranslate"><span class="pre">SineGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.signal"><code class="docutils literal notranslate"><span class="pre">SineGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.logger"><code class="docutils literal notranslate"><span class="pre">SineGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">SineGenerator.usignal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.freq"><code class="docutils literal notranslate"><span class="pre">SineGenerator.freq</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.SineGenerator.phase"><code class="docutils literal notranslate"><span class="pre">SineGenerator.phase</span></code></a></li>
@@ -1937,6 +2025,7 @@ compared to the original <a class="reference internal" href="#acoular.signals.Ge
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.GenericSignalGenerator.loop_signal"><code class="docutils literal notranslate"><span class="pre">GenericSignalGenerator.loop_signal</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.GenericSignalGenerator.digest"><code class="docutils literal notranslate"><span class="pre">GenericSignalGenerator.digest</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.GenericSignalGenerator.signal"><code class="docutils literal notranslate"><span class="pre">GenericSignalGenerator.signal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.GenericSignalGenerator.logger"><code class="docutils literal notranslate"><span class="pre">GenericSignalGenerator.logger</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acoular.signals.GenericSignalGenerator.usignal"><code class="docutils literal notranslate"><span class="pre">GenericSignalGenerator.usignal()</span></code></a></li>
 </ul>
 </li>

@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="26.08" />
-    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -435,6 +435,7 @@
 <li class="toctree-l2"><a class="reference internal" href="user_guide/get_started.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user_guide/lazy_evaluation.html">Lazy Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user_guide/caching.html">Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/logging.html">Logging and progress</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="api_ref/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -532,6 +533,12 @@
 <li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.grids.ConvexSector.html"><code class="docutils literal notranslate"><span class="pre">ConvexSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.grids.MultiSector.html"><code class="docutils literal notranslate"><span class="pre">MultiSector</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.grids.in_hull.html"><code class="docutils literal notranslate"><span class="pre">in_hull</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api_ref/generated/acoular.logger.html"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.logger.get_logger.html"><code class="docutils literal notranslate"><span class="pre">get_logger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.logger.progress.html"><code class="docutils literal notranslate"><span class="pre">progress</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref/generated/generated/acoular.logger.track.html"><code class="docutils literal notranslate"><span class="pre">track</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api_ref/generated/acoular.microphones.html"><code class="docutils literal notranslate"><span class="pre">microphones</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -655,6 +662,7 @@
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_lazy_evaluation.html">Lazy evaluation – Build first, calculate on demand.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_basic_beamforming.html">Basic Beamforming – Generate a map of three sources.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_caching.html">Caching – Reuse calculated results.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_logging.html">Logging – Messages and progress.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_3D_beamforming.html">3D Beamforming with CLEAN-SC deconvolution.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_multisector.html">MultiSector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="auto_examples/introductory_examples/example_sectors.html">Sectors</a></li>
@@ -850,6 +858,13 @@
 </li>
       </ul></li>
       <li>
+    acoular.logger
+
+      <ul>
+        <li><a href="api_ref/generated/acoular.logger.html#module-acoular.logger">module</a>
+</li>
+      </ul></li>
+      <li>
     acoular.microphones
 
       <ul>
@@ -884,6 +899,8 @@
         <li><a href="api_ref/generated/acoular.sources.html#module-acoular.sources">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     acoular.spectra
 
@@ -891,8 +908,6 @@
         <li><a href="api_ref/generated/acoular.spectra.html#module-acoular.spectra">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     acoular.tbeamform
 
@@ -1918,6 +1933,8 @@
 </li>
       <li><a href="api_ref/generated/generated/acoular.tools.metrics.html#acoular.tools.metrics.MetricEvaluator.get_inverse_level_error">get_inverse_level_error() (acoular.tools.metrics.MetricEvaluator method)</a>
 </li>
+      <li><a href="api_ref/generated/acoular.logger.html#acoular.logger.get_logger">get_logger() (in module acoular.logger)</a>
+</li>
       <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.get_modes">get_modes() (in module acoular.sources)</a>
 </li>
       <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MovingLineSource.get_moving_direction">get_moving_direction() (acoular.sources.MovingLineSource method)</a>
@@ -2180,8 +2197,6 @@
 </li>
       <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.LineSource">LineSource (class in acoular.sources)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.LineGrid.loc">loc (acoular.grids.LineGrid attribute)</a>
 
       <ul>
@@ -2206,6 +2221,250 @@
 </li>
       <li><a href="api_ref/generated/acoular.process.html#acoular.process.LockedGenerator">LockedGenerator (class in acoular.process)</a>
 </li>
+      <li><a href="api_ref/generated/acoular.configuration.html#acoular.configuration.Config.log_color">log_color (acoular.configuration.Config attribute)</a>
+</li>
+      <li><a href="api_ref/generated/acoular.configuration.html#acoular.configuration.Config.log_level">log_level (acoular.configuration.Config attribute)</a>
+</li>
+      <li><a href="api_ref/generated/acoular.configuration.html#acoular.configuration.Config.log_progress">log_progress (acoular.configuration.Config attribute)</a>
+</li>
+      <li><a href="api_ref/generated/generated/acoular.aiaa.aiaa.html#acoular.aiaa.aiaa.CsmAIAABenchmark.logger">logger (acoular.aiaa.aiaa.CsmAIAABenchmark property)</a>
+
+      <ul>
+        <li><a href="api_ref/generated/generated/acoular.aiaa.aiaa.html#acoular.aiaa.aiaa.MicAIAABenchmark.logger">(acoular.aiaa.aiaa.MicAIAABenchmark property)</a>
+</li>
+        <li><a href="api_ref/generated/generated/acoular.aiaa.aiaa.html#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark.logger">(acoular.aiaa.aiaa.TimeSamplesAIAABenchmark property)</a>
+</li>
+        <li><a href="api_ref/generated/generated/acoular.aiaa.aiaa.html#acoular.aiaa.aiaa.TriggerAIAABenchmark.logger">(acoular.aiaa.aiaa.TriggerAIAABenchmark property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.AcoularBase.logger">(acoular.base.AcoularBase property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.FiniteTimeOut.logger">(acoular.base.FiniteTimeOut property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.Generator.logger">(acoular.base.Generator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.InOut.logger">(acoular.base.InOut property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.SamplesGenerator.logger">(acoular.base.SamplesGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.SpectraGenerator.logger">(acoular.base.SpectraGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.SpectraOut.logger">(acoular.base.SpectraOut property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.base.html#acoular.base.TimeOut.logger">(acoular.base.TimeOut property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.calib.html#acoular.calib.Calib.logger">(acoular.calib.Calib property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.configuration.html#acoular.configuration.Config.logger">(acoular.configuration.Config property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.Environment.logger">(acoular.environments.Environment property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.FlowField.logger">(acoular.environments.FlowField property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.GeneralFlowEnvironment.logger">(acoular.environments.GeneralFlowEnvironment property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.OpenJet.logger">(acoular.environments.OpenJet property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.RotatingFlow.logger">(acoular.environments.RotatingFlow property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.SlotJet.logger">(acoular.environments.SlotJet property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.environments.html#acoular.environments.UniformFlowEnvironment.logger">(acoular.environments.UniformFlowEnvironment property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerAdaptiveGrid.logger">(acoular.fbeamform.BeamformerAdaptiveGrid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerBase.logger">(acoular.fbeamform.BeamformerBase property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerCapon.logger">(acoular.fbeamform.BeamformerCapon property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerClean.logger">(acoular.fbeamform.BeamformerClean property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerCleansc.logger">(acoular.fbeamform.BeamformerCleansc property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerCMF.logger">(acoular.fbeamform.BeamformerCMF property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerDamas.logger">(acoular.fbeamform.BeamformerDamas property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerDamasPlus.logger">(acoular.fbeamform.BeamformerDamasPlus property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerEig.logger">(acoular.fbeamform.BeamformerEig property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerFunctional.logger">(acoular.fbeamform.BeamformerFunctional property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerGIB.logger">(acoular.fbeamform.BeamformerGIB property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerGridlessOrth.logger">(acoular.fbeamform.BeamformerGridlessOrth property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerMusic.logger">(acoular.fbeamform.BeamformerMusic property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerOrth.logger">(acoular.fbeamform.BeamformerOrth property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerSODIX.logger">(acoular.fbeamform.BeamformerSODIX property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.PointSpreadFunction.logger">(acoular.fbeamform.PointSpreadFunction property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.SteeringVector.logger">(acoular.fbeamform.SteeringVector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fprocess.html#acoular.fprocess.AutoPowerSpectra.logger">(acoular.fprocess.AutoPowerSpectra property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fprocess.html#acoular.fprocess.CrossPowerSpectra.logger">(acoular.fprocess.CrossPowerSpectra property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fprocess.html#acoular.fprocess.IRFFT.logger">(acoular.fprocess.IRFFT property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.fprocess.html#acoular.fprocess.RFFT.logger">(acoular.fprocess.RFFT property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.CircSector.logger">(acoular.grids.CircSector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.ConvexSector.logger">(acoular.grids.ConvexSector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.Grid.logger">(acoular.grids.Grid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.ImportGrid.logger">(acoular.grids.ImportGrid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.LineGrid.logger">(acoular.grids.LineGrid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.MergeGrid.logger">(acoular.grids.MergeGrid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.MultiSector.logger">(acoular.grids.MultiSector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.PolySector.logger">(acoular.grids.PolySector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.RectGrid.logger">(acoular.grids.RectGrid property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.RectGrid3D.logger">(acoular.grids.RectGrid3D property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.RectSector.logger">(acoular.grids.RectSector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.RectSector3D.logger">(acoular.grids.RectSector3D property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.Sector.logger">(acoular.grids.Sector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.grids.html#acoular.grids.SingleSector.logger">(acoular.grids.SingleSector property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.microphones.html#acoular.microphones.MicGeom.logger">(acoular.microphones.MicGeom property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.process.html#acoular.process.Average.logger">(acoular.process.Average property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.process.html#acoular.process.Cache.logger">(acoular.process.Cache property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.process.html#acoular.process.SamplesBuffer.logger">(acoular.process.SamplesBuffer property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.process.html#acoular.process.SampleSplitter.logger">(acoular.process.SampleSplitter property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sdinput.html#acoular.sdinput.SoundDeviceSamplesGenerator.logger">(acoular.sdinput.SoundDeviceSamplesGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.FiltWNoiseGenerator.logger">(acoular.signals.FiltWNoiseGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.GenericSignalGenerator.logger">(acoular.signals.GenericSignalGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.NoiseGenerator.logger">(acoular.signals.NoiseGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.PeriodicSignalGenerator.logger">(acoular.signals.PeriodicSignalGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.PNoiseGenerator.logger">(acoular.signals.PNoiseGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.SignalGenerator.logger">(acoular.signals.SignalGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.SineGenerator.logger">(acoular.signals.SineGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.WNoiseGenerator.logger">(acoular.signals.WNoiseGenerator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.LineSource.logger">(acoular.sources.LineSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MaskedTimeSamples.logger">(acoular.sources.MaskedTimeSamples property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MovingLineSource.logger">(acoular.sources.MovingLineSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MovingPointSource.logger">(acoular.sources.MovingPointSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MovingPointSourceDipole.logger">(acoular.sources.MovingPointSourceDipole property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.PointSource.logger">(acoular.sources.PointSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.PointSourceConvolve.logger">(acoular.sources.PointSourceConvolve property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.PointSourceDipole.logger">(acoular.sources.PointSourceDipole property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.SourceMixer.logger">(acoular.sources.SourceMixer property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.SphericalHarmonicSource.logger">(acoular.sources.SphericalHarmonicSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.TimeSamples.logger">(acoular.sources.TimeSamples property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.UncorrelatedNoiseSource.logger">(acoular.sources.UncorrelatedNoiseSource property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.spectra.html#acoular.spectra.BaseSpectra.logger">(acoular.spectra.BaseSpectra property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.spectra.html#acoular.spectra.PowerSpectra.logger">(acoular.spectra.PowerSpectra property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.spectra.html#acoular.spectra.PowerSpectraImport.logger">(acoular.spectra.PowerSpectraImport property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerCleant.logger">(acoular.tbeamform.BeamformerCleant property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerCleantSq.logger">(acoular.tbeamform.BeamformerCleantSq property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerCleantSqTraj.logger">(acoular.tbeamform.BeamformerCleantSqTraj property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerCleantTraj.logger">(acoular.tbeamform.BeamformerCleantTraj property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerTime.logger">(acoular.tbeamform.BeamformerTime property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerTimeSq.logger">(acoular.tbeamform.BeamformerTimeSq property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerTimeSqTraj.logger">(acoular.tbeamform.BeamformerTimeSqTraj property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerTimeTraj.logger">(acoular.tbeamform.BeamformerTimeTraj property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.IntegratorSectorTime.logger">(acoular.tbeamform.IntegratorSectorTime property)</a>
+</li>
+        <li><a href="api_ref/generated/generated/acoular.tools.metrics.html#acoular.tools.metrics.MetricEvaluator.logger">(acoular.tools.metrics.MetricEvaluator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.AngleTracker.logger">(acoular.tprocess.AngleTracker property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.ChannelMixer.logger">(acoular.tprocess.ChannelMixer property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.Filter.logger">(acoular.tprocess.Filter property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.FilterBank.logger">(acoular.tprocess.FilterBank property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.FiltFiltOctave.logger">(acoular.tprocess.FiltFiltOctave property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.FiltFreqWeight.logger">(acoular.tprocess.FiltFreqWeight property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.FiltOctave.logger">(acoular.tprocess.FiltOctave property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.MaskedTimeOut.logger">(acoular.tprocess.MaskedTimeOut property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.Mixer.logger">(acoular.tprocess.Mixer property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.OctaveFilterBank.logger">(acoular.tprocess.OctaveFilterBank property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.SpatialInterpolator.logger">(acoular.tprocess.SpatialInterpolator property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.SpatialInterpolatorConstantRotation.logger">(acoular.tprocess.SpatialInterpolatorConstantRotation property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.SpatialInterpolatorRotation.logger">(acoular.tprocess.SpatialInterpolatorRotation property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.TimeConvolve.logger">(acoular.tprocess.TimeConvolve property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.TimeCumAverage.logger">(acoular.tprocess.TimeCumAverage property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.TimeExpAverage.logger">(acoular.tprocess.TimeExpAverage property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.TimePower.logger">(acoular.tprocess.TimePower property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.TimeReverse.logger">(acoular.tprocess.TimeReverse property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.Trigger.logger">(acoular.tprocess.Trigger property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.WriteH5.logger">(acoular.tprocess.WriteH5 property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.tprocess.html#acoular.tprocess.WriteWAV.logger">(acoular.tprocess.WriteWAV property)</a>
+</li>
+        <li><a href="api_ref/generated/acoular.trajectory.html#acoular.trajectory.Trajectory.logger">(acoular.trajectory.Trajectory property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_ref/generated/acoular.signals.html#acoular.signals.GenericSignalGenerator.loop_signal">loop_signal (acoular.signals.GenericSignalGenerator attribute)</a>
 </li>
       <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.SphericalHarmonicSource.lOrder">lOrder (acoular.sources.SphericalHarmonicSource attribute)</a>
@@ -2333,6 +2592,8 @@
         <li><a href="api_ref/generated/acoular.fprocess.html#module-acoular.fprocess">acoular.fprocess</a>
 </li>
         <li><a href="api_ref/generated/acoular.grids.html#module-acoular.grids">acoular.grids</a>
+</li>
+        <li><a href="api_ref/generated/acoular.logger.html#module-acoular.logger">acoular.logger</a>
 </li>
         <li><a href="api_ref/generated/acoular.microphones.html#module-acoular.microphones">acoular.microphones</a>
 </li>
@@ -2999,6 +3260,8 @@
         <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.SphericalHarmonicSource.prepadding">(acoular.sources.SphericalHarmonicSource attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api_ref/generated/acoular.logger.html#acoular.logger.progress">progress() (in module acoular.logger)</a>
+</li>
       <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.PointSpreadFunction.psf">psf (acoular.fbeamform.PointSpreadFunction attribute)</a>
 </li>
       <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.BeamformerClean.psf_precision">psf_precision (acoular.fbeamform.BeamformerClean attribute)</a>
@@ -4039,8 +4302,12 @@
 </li>
       <li><a href="api_ref/generated/generated/acoular.aiaa.aiaa.html#acoular.aiaa.aiaa.TimeSamplesAIAABenchmark">TimeSamplesAIAABenchmark (class in acoular.aiaa.aiaa)</a>
 </li>
+      <li><a href="api_ref/generated/acoular.logger.html#acoular.logger.track">track() (in module acoular.logger)</a>
+</li>
       <li><a href="api_ref/generated/acoular.trajectory.html#acoular.trajectory.Trajectory.traj">traj() (acoular.trajectory.Trajectory method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_ref/generated/acoular.sources.html#acoular.sources.MovingLineSource.trajectory">trajectory (acoular.sources.MovingLineSource attribute)</a>
 
       <ul>
@@ -4057,8 +4324,6 @@
         <li><a href="api_ref/generated/acoular.tbeamform.html#acoular.tbeamform.BeamformerTimeTraj.trajectory">(acoular.tbeamform.BeamformerTimeTraj attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_ref/generated/acoular.trajectory.html#acoular.trajectory.Trajectory">Trajectory (class in acoular.trajectory)</a>
 </li>
       <li><a href="api_ref/generated/acoular.fbeamform.html#acoular.fbeamform.SteeringVector.transfer">transfer() (acoular.fbeamform.SteeringVector method)</a>
